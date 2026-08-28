@@ -1,0 +1,57 @@
+import { Header } from '../../components/Layout/Header';
+import { Footer } from '../../components/Layout/Footer';
+import { ProjectHeader } from '../../components/ProjectHeader';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+<Header />
+
+<div className="mx-auto max-w-3xl px-6 py-16 prose dark:prose-invert">
+
+# GrabFood Delivery App
+
+<ProjectHeader slug="grabfood" />
+
+A full-stack food-delivery web application, built and iterated on over an
+extended period, spanning frontend, backend, and event streaming.
+
+## The problem
+
+Simulate a GrabFood-style delivery platform end-to-end: customer ordering,
+staff/admin management, and real-time order flow between services.
+
+## Architecture
+
+- **Frontend:** React, SCSS, Vite, and Leaflet.js for live map tracking
+- **Backend:** ASP.NET Core with Entity Framework, deployed to Somee, backed
+  by MS SQL Server
+- **Event streaming:** Kafka handles the order → delivery pipeline between
+  services
+- A second backend variant was also built with Node.js/Express/MySQL,
+  including role-based access control
+
+## What I worked on
+
+- Built the admin dashboard, including staff management CRUD
+- Documented the system with 13 activity diagrams
+- Diagnosed a test-mode bypass bug in the email OTP verification flow
+  (`sendVerificationEmail()`), tracing it to a Gmail App Password / dotenv
+  configuration issue
+- Produced a 10-slide architecture report deck (built programmatically with
+  `pptxgenjs`, with editable native shapes for the architecture, sequence,
+  and ER diagrams)
+
+## What I'd improve next
+
+_(Fill this in — interviewers like seeing that you can critique your own
+work: what would you change with more time, what trade-off did you make
+under a deadline, etc.)_
+
+</div>
+
+<Footer />
+
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['common'])),
+  },
+});

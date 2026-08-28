@@ -1,0 +1,17 @@
+{
+  "nav.about": "Giới thiệu",
+  "nav.contact": "Liên hệ",
+  "hero.title": "Xin chào, tôi là Hiếu",
+  "hero.subtitle": "Full-stack Developer — sinh viên EIU",
+  "hero.cta": "Xem các dự án",
+  "projects.heading": "Dự án đã thực hiện",
+  "project.viewDemo": "Xem demo",
+  "project.viewCode": "Xem mã nguồn",
+  "contact.name": "Họ tên",
+  "contact.email": "Email",
+  "contact.message": "Lời nhắn",
+  "contact.send": "Gửi liên hệ",
+  "contact.sending": "Đang gửi...",
+  "contact.success": "Cảm ơn bạn! Mình sẽ phản hồi sớm nhất có thể.",
+  "footer.tagline": "Được xây dựng với React, Nextra và Supabase."
+}

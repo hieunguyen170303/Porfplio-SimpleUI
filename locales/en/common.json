@@ -1,0 +1,17 @@
+{
+  "nav.about": "About",
+  "nav.contact": "Contact",
+  "hero.title": "Hi, I'm Hieu",
+  "hero.subtitle": "Full-stack Developer — EIU student",
+  "hero.cta": "View projects",
+  "projects.heading": "Projects I've built",
+  "project.viewDemo": "View demo",
+  "project.viewCode": "View source",
+  "contact.name": "Name",
+  "contact.email": "Email",
+  "contact.message": "Message",
+  "contact.send": "Send message",
+  "contact.sending": "Sending...",
+  "contact.success": "Thanks! I'll get back to you soon.",
+  "footer.tagline": "Built with React, Nextra, and Supabase."
+}

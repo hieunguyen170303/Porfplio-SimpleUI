@@ -1,0 +1,40 @@
+import { Header } from '../../components/Layout/Header';
+import { Footer } from '../../components/Layout/Footer';
+import { ProjectHeader } from '../../components/ProjectHeader';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+<Header />
+
+<div className="mx-auto max-w-3xl px-6 py-16 prose dark:prose-invert">
+
+# Discord Music Bot
+
+<ProjectHeader slug="discord-music-bot" />
+
+A Discord bot built with **Node.js** and **discord.js** that plays music in
+voice channels.
+
+## The problem
+
+Give a Discord server a reliable, low-latency way to queue and play audio
+from voice commands, without relying on a third-party bot with rate limits.
+
+## Architecture
+
+- Node.js runtime, `discord.js` for the Discord gateway/API
+- Audio streaming and queue management for voice channels
+
+## What I'd improve next
+
+_(Fill this in with specifics — what commands it supports, how the queue
+is structured, and any scaling limitations you ran into.)_
+
+</div>
+
+<Footer />
+
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['common'])),
+  },
+});

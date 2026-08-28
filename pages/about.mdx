@@ -1,0 +1,39 @@
+import { Header } from '../components/Layout/Header';
+import { Footer } from '../components/Layout/Footer';
+import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+
+<Header />
+
+<div className="mx-auto max-w-3xl px-6 py-16">
+
+# About
+
+Hi, I'm **Hieu** — a Computer Science / IT student at EIU and a full-stack
+developer. I usually take the frontend role on team projects, working with
+**React**, **Next.js**, and **Tailwind CSS**, while also being comfortable
+across the stack with **.NET**, **C#**, and **Java**.
+
+I like building things that are actually used, and studying networking
+alongside application development.
+
+## Skills
+
+- **Frontend:** React, Next.js, Tailwind CSS
+- **Backend:** ASP.NET Core, Node.js/Express, Entity Framework
+- **Data:** MS SQL Server, MySQL, Kafka (event streaming)
+- **Other:** Java, C#, JavaScript
+
+## Contact
+
+- Email: hieu.nguyenminh.cit21@eiu.edu.vn
+- [GitHub](https://github.com/)
+
+</div>
+
+<Footer />
+
+export const getStaticProps = async ({ locale }) => ({
+  props: {
+    ...(await serverSideTranslations(locale, ['common'])),
+  },
+});
