@@ -109,24 +109,41 @@ Rules for mdx_content:
 `;
 
   const geminiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent';
-  const aiRes = await fetch(geminiUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'X-goog-api-key': GEMINI_API_KEY
-    },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }]
-    })
-  });
+  let aiRes;
+  let aiData;
+  let maxRetries = 5;
+  let delayMs = 3000;
 
-  if (!aiRes.ok) {
-    const err = await aiRes.text();
-    console.error(`Error from Gemini API: ${err}`);
-    process.exit(1);
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    aiRes = await fetch(geminiUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-goog-api-key': GEMINI_API_KEY
+      },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }]
+      })
+    });
+
+    if (aiRes.ok) {
+      aiData = await aiRes.json();
+      break;
+    } else {
+      const err = await aiRes.text();
+      let errObj;
+      try { errObj = JSON.parse(err); } catch(e) {}
+      
+      if (errObj && errObj.error && errObj.error.code === 503 && attempt < maxRetries) {
+        console.warn(`[Warning] Gemini API high demand (503). Retrying in ${delayMs / 1000} seconds... (Attempt ${attempt}/${maxRetries})`);
+        await new Promise(resolve => setTimeout(resolve, delayMs));
+        delayMs *= 2; // Exponential backoff
+      } else {
+        console.error(`Error from Gemini API: ${err}`);
+        process.exit(1);
+      }
+    }
   }
-
-  const aiData = await aiRes.json();
   let aiText = aiData.candidates[0].content.parts[0].text;
   
   // Clean up potential markdown formatting around the JSON output
