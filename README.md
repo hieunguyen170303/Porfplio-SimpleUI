@@ -71,6 +71,23 @@ npm run generate-project https://github.com/your-username/your-repo
 
 ---
 
+## ✍️ Adding a Project Manually
+
+If the AI is unavailable, you can easily add a project in 3 simple steps:
+
+1. **Create the MDX file**: Inside `pages/projects/`, create a file like `your-project.mdx`. Copy the content from an existing project (like `grabfood.mdx`) and keep the `<ProjectHeader slug="your-project" />` at the top.
+2. **Update the Sidebar**: Open `pages/projects/_meta.json` and add your project so it appears in the menu:
+   ```json
+   {
+     "your-project": { "title": "Your Project Name" }
+   }
+   ```
+3. **Add to Database**: Open your Supabase Dashboard, go to the `projects` table, and insert a new row. Ensure the `slug` perfectly matches your filename (e.g., `your-project`). Fill in the title, description, and tech stack.
+
+That's it! Your project will automatically appear on the homepage grid.
+
+---
+
 ## 📦 Deployment
 
 When you're ready to deploy your portfolio to the internet (e.g. Vercel or Netlify), just connect your GitHub repository and let the platform automatically run the build command:
